@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Cyber Lion Solutions"
+description = "A professional Dubai and UAE website for Cyber Lion Solutions, showcasing GIS, logistics, automotive, facilities, construction, AI automation and custom software services with a direct enquiry pathway."
+version = "1.0.0"
+id = "artifacts/cyber-lion-dubai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18808
+
+[services.development]
+run = "pnpm --filter @workspace/cyber-lion-dubai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cyber-lion-dubai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cyber-lion-dubai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18808"
+BASE_PATH = "/"
